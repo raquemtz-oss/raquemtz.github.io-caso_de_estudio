@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portafolio Copywriting — Caso Transmat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Archivo+Black&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0d0e10;
+  --ink-soft:#1a1c1f;
+  --paper:#f4f1ea;
+  --paper-2:#ebe6db;
+  --red:#e11221;
+  --red-deep:#b50d1a;
+  --steel:#2b3a4a;
+  --steel-2:#3d5269;
+  --gold:#f5b301;
+  --line:rgba(13,14,16,.12);
+  --line-dk:rgba(244,241,234,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Archivo',sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+.mono{font-family:'JetBrains Mono',monospace}
+.serif{font-family:'Fraunces',serif}
+
+/* grain overlay */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ===== NAV ===== */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px 32px;background:rgba(13,14,16,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line-dk);}
+nav .brand{font-family:'Archivo Black';font-size:14px;letter-spacing:1px;color:var(--paper);text-transform:uppercase}
+nav .brand span{color:var(--red)}
+nav .links{display:flex;gap:26px}
+nav .links a{color:rgba(244,241,234,.7);text-decoration:none;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;transition:color .25s}
+nav .links a:hover{color:var(--red)}
+@media(max-width:860px){nav .links{display:none}}
+
+/* ===== HERO ===== */
+.hero{min-height:100vh;background:var(--ink);color:var(--paper);position:relative;
+  display:flex;align-items:center;overflow:hidden;padding-top:80px}
+.hero::after{content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(60% 80% at 85% 20%, rgba(225,18,33,.25), transparent 60%),
+    radial-gradient(50% 60% at 10% 90%, rgba(43,58,74,.45), transparent 60%);}
+.hero-grid-lines{position:absolute;inset:0;opacity:.08;
+  background-image:linear-gradient(var(--paper) 1px,transparent 1px),linear-gradient(90deg,var(--paper) 1px,transparent 1px);
+  background-size:64px 64px;}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.hero .kicker{display:inline-flex;align-items:center;gap:10px;font-family:'JetBrains Mono';font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:28px}
+.hero .kicker::before{content:"";width:38px;height:2px;background:var(--red)}
+.hero h1{font-family:'Archivo Black';font-size:clamp(2.6rem,8vw,6.4rem);line-height:.92;letter-spacing:-2px;text-transform:uppercase}
+.hero h1 em{font-family:'Fraunces';font-style:italic;font-weight:400;color:var(--red);text-transform:none;letter-spacing:-1px}
+.hero .sub{max-width:620px;margin-top:30px;font-size:1.15rem;color:rgba(244,241,234,.78);font-weight:400}
+.hero .meta-row{display:flex;gap:40px;margin-top:54px;flex-wrap:wrap}
+.hero .meta-row .m .n{font-family:'Archivo Black';font-size:2rem;color:var(--paper);line-height:1}
+.hero .meta-row .m .l{font-family:'JetBrains Mono';font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(244,241,234,.5);margin-top:8px}
+.hero .meta-row .m .n span{color:var(--red)}
+.scroll-cue{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:3;font-family:'JetBrains Mono';font-size:10px;letter-spacing:2px;color:rgba(244,241,234,.5);text-transform:uppercase;animation:bob 2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ===== SECTION SHELL ===== */
+section{padding:110px 0;position:relative}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:14px}
+.sec-num{font-family:'JetBrains Mono';font-size:13px;color:var(--red);letter-spacing:2px}
+.sec-tag{font-family:'JetBrains Mono';font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--steel)}
+.sec-title{font-family:'Archivo Black';font-size:clamp(2rem,5vw,3.4rem);line-height:1;letter-spacing:-1.5px;text-transform:uppercase;margin-bottom:26px}
+.sec-title em{font-family:'Fraunces';font-style:italic;font-weight:400;text-transform:none;color:var(--red)}
+.lead{font-size:1.2rem;max-width:760px;color:var(--ink-soft)}
+
+/* ===== ABOUT ===== */
+.about{background:var(--paper-2)}
+.about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:60px;margin-top:48px;align-items:start}
+@media(max-width:860px){.about-grid{grid-template-columns:1fr}}
+.about-grid p{margin-bottom:18px;font-size:1.05rem}
+.about-card{background:var(--ink);color:var(--paper);padding:36px;border-radius:2px;position:relative}
+.about-card h4{font-family:'JetBrains Mono';font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:22px}
+.about-card .row{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line-dk);font-size:.92rem}
+.about-card .row:last-child{border:none}
+.about-card .row span:last-child{color:var(--gold);font-family:'JetBrains Mono';font-size:.85rem}
+
+/* ===== SERVICES ===== */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin-top:50px;border:1px solid var(--line)}
+@media(max-width:860px){.svc-grid{grid-template-columns:1fr}}
+.svc{background:var(--paper);padding:34px 30px;transition:background .3s,color .3s;position:relative;min-height:200px}
+.svc:hover{background:var(--ink);color:var(--paper)}
+.svc .si{font-family:'JetBrains Mono';font-size:12px;color:var(--red)}
+.svc h3{font-family:'Archivo';font-weight:800;font-size:1.25rem;margin:18px 0 12px;letter-spacing:-.5px}
+.svc p{font-size:.92rem;color:var(--steel);transition:color .3s}
+.svc:hover p{color:rgba(244,241,234,.7)}
+.svc .tag{position:absolute;top:30px;right:30px;font-family:'JetBrains Mono';font-size:10px;letter-spacing:1px;color:var(--line);transition:color .3s}
+.svc:hover .tag{color:rgba(244,241,234,.3)}
+
+/* ===== METRICS BAND ===== */
+.metrics{background:var(--ink);color:var(--paper)}
+.metrics .sec-tag,.metrics .sec-num{color:var(--gold)}
+.metrics .sec-title{color:var(--paper)}
+.m-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-dk);border:1px solid var(--line-dk);margin-top:46px}
+@media(max-width:860px){.m-grid{grid-template-columns:repeat(2,1fr)}}
+.m-cell{background:var(--ink);padding:34px 26px}
+.m-cell .big{font-family:'Archivo Black';font-size:2.6rem;line-height:1;letter-spacing:-1px}
+.m-cell .big span{color:var(--red)}
+.m-cell .lbl{font-family:'JetBrains Mono';font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(244,241,234,.5);margin-top:12px}
+.m-cell .delta{font-family:'JetBrains Mono';font-size:11px;color:var(--gold);margin-top:8px}
+.src-note{font-family:'JetBrains Mono';font-size:10px;color:rgba(244,241,234,.4);margin-top:24px;letter-spacing:.5px}
+
+/* ===== CASE STUDIES ===== */
+.case{border-top:1px solid var(--line);padding-top:54px;margin-top:54px}
+.case:first-of-type{border:none;margin-top:48px;padding-top:0}
+.case-head{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:start;margin-bottom:34px}
+.case-badge{font-family:'Archivo Black';font-size:2.4rem;color:var(--red);line-height:1;letter-spacing:-1px}
+.case-head h3{font-family:'Archivo Black';font-size:clamp(1.5rem,3.6vw,2.3rem);text-transform:uppercase;letter-spacing:-1px;line-height:1.02}
+.case-head .pill{display:inline-block;font-family:'JetBrains Mono';font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--steel);border:1px solid var(--line);padding:5px 11px;border-radius:30px;margin-top:14px}
+.case-body{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+@media(max-width:760px){.case-body{grid-template-columns:1fr}}
+.cb{background:var(--paper-2);padding:24px 26px;border-left:3px solid var(--red)}
+.cb h5{font-family:'JetBrains Mono';font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--red-deep);margin-bottom:12px}
+.cb p{font-size:.98rem;color:var(--ink-soft)}
+.cb ul{list-style:none;margin-top:6px}
+.cb ul li{font-size:.95rem;padding:5px 0 5px 18px;position:relative;color:var(--ink-soft)}
+.cb ul li::before{content:"→";position:absolute;left:0;color:var(--red)}
+.cb.wide{grid-column:1/-1}
+.cb.dark{background:var(--ink);color:var(--paper);border-left-color:var(--gold)}
+.cb.dark h5{color:var(--gold)}
+.cb.dark p,.cb.dark li{color:rgba(244,241,234,.82)}
+.res-row{display:flex;gap:30px;flex-wrap:wrap;margin-top:8px}
+.res-row .r .rn{font-family:'Archivo Black';font-size:1.8rem;color:var(--gold);line-height:1}
+.res-row .r .rl{font-family:'JetBrains Mono';font-size:10px;letter-spacing:1px;text-transform:uppercase;color:rgba(244,241,234,.55);margin-top:6px}
+
+/* piece (copy sample inside case) */
+.piece{background:var(--paper);border:1px solid var(--line);padding:22px 24px;margin-top:14px;border-radius:2px}
+.piece .ph{font-family:'JetBrains Mono';font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--steel);margin-bottom:10px;display:flex;justify-content:space-between}
+.piece .copy{font-size:1rem;color:var(--ink)}
+.piece .copy strong{color:var(--red-deep)}
+
+/* ===== SAMPLES ===== */
+.samples{background:var(--paper-2)}
+.sample-block{margin-top:46px}
+.sb-title{font-family:'Archivo';font-weight:800;font-size:1.4rem;letter-spacing:-.5px;margin-bottom:6px;display:flex;align-items:center;gap:12px}
+.sb-title::before{content:"";width:26px;height:3px;background:var(--red)}
+.sb-sub{font-family:'JetBrains Mono';font-size:11px;letter-spacing:1px;color:var(--steel);text-transform:uppercase;margin-bottom:24px;padding-left:38px}
+.card-row{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+@media(max-width:760px){.card-row{grid-template-columns:1fr}}
+.scard{background:var(--paper);border:1px solid var(--line);border-radius:3px;overflow:hidden;display:flex;flex-direction:column}
+.scard .top{background:var(--ink);color:var(--paper);padding:10px 18px;font-family:'JetBrains Mono';font-size:10px;letter-spacing:1.5px;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
+.scard .top .plat{color:var(--gold)}
+.scard .body{padding:22px 22px 24px}
+.scard .body .hl{font-weight:800;font-size:1.08rem;line-height:1.3;margin-bottom:8px;color:var(--ink)}
+.scard .body p{font-size:.95rem;color:var(--ink-soft);margin-bottom:8px}
+.scard .body .cta{display:inline-block;margin-top:6px;font-family:'JetBrains Mono';font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--paper);background:var(--red);padding:8px 14px;border-radius:2px}
+.scard .body .hashtags{font-family:'JetBrains Mono';font-size:.82rem;color:var(--steel-2);margin-top:12px}
+.scard .body .small{font-size:.82rem;color:var(--steel)}
+
+/* email seq */
+.email-seq{display:grid;gap:14px;margin-top:8px}
+.eblk{background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:20px 22px}
+.eblk .ehead{display:flex;justify-content:space-between;font-family:'JetBrains Mono';font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--steel);margin-bottom:10px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.eblk .subj{font-weight:800;font-size:1.05rem;margin-bottom:8px;color:var(--ink)}
+.eblk p{font-size:.95rem;color:var(--ink-soft);margin-bottom:6px}
+
+/* landing mock */
+.landing-mock{background:var(--ink);color:var(--paper);border-radius:4px;overflow:hidden;margin-top:8px;border:1px solid var(--line-dk)}
+.lm-hero{padding:48px 40px;background:radial-gradient(70% 120% at 80% 0%,rgba(225,18,33,.3),transparent 60%);position:relative}
+.lm-hero .lk{font-family:'JetBrains Mono';font-size:10px;letter-spacing:2px;color:var(--gold);text-transform:uppercase}
+.lm-hero h4{font-family:'Archivo Black';font-size:clamp(1.6rem,4vw,2.6rem);text-transform:uppercase;letter-spacing:-1px;line-height:1;margin:14px 0}
+.lm-hero h4 em{font-family:'Fraunces';font-style:italic;color:var(--red);text-transform:none}
+.lm-hero .lsub{color:rgba(244,241,234,.78);max-width:520px;margin-bottom:24px}
+.lm-hero .lbtn{display:inline-block;background:var(--red);color:#fff;font-weight:700;padding:13px 26px;border-radius:2px;font-family:'JetBrains Mono';font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.lm-ben{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-dk);border-top:1px solid var(--line-dk)}
+@media(max-width:760px){.lm-ben{grid-template-columns:1fr}}
+.lm-ben .b{background:var(--ink);padding:26px 24px}
+.lm-ben .b .bi{font-family:'JetBrains Mono';font-size:11px;color:var(--gold)}
+.lm-ben .b h6{font-weight:800;font-size:1rem;margin:10px 0 6px}
+.lm-ben .b p{font-size:.88rem;color:rgba(244,241,234,.65)}
+
+/* ads */
+.ad-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:8px}
+@media(max-width:860px){.ad-grid{grid-template-columns:1fr}}
+.ad{border:1px solid var(--line);border-radius:3px;overflow:hidden;background:var(--paper)}
+.ad .ahead{padding:9px 14px;font-family:'JetBrains Mono';font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#fff;display:flex;justify-content:space-between}
+.ad.meta .ahead{background:#1877f2}
+.ad.google .ahead{background:#0f9d58}
+.ad.linkedin .ahead{background:#0a66c2}
+.ad .abody{padding:18px}
+.ad .abody .h{font-weight:800;font-size:1rem;margin-bottom:6px;color:var(--ink)}
+.ad .abody p{font-size:.9rem;color:var(--ink-soft);margin-bottom:8px}
+.ad .abody .url{font-family:'JetBrains Mono';font-size:.78rem;color:var(--steel)}
+.ad .abody .btn{display:inline-block;margin-top:8px;font-size:.8rem;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.5px}
+
+/* story */
+.story{background:var(--ink);color:var(--paper);padding:46px 44px;border-radius:4px;margin-top:8px;position:relative;overflow:hidden}
+.story::before{content:"“";font-family:'Fraunces';position:absolute;top:-30px;right:30px;font-size:16rem;color:rgba(225,18,33,.12);line-height:1}
+.story h5{font-family:'JetBrains Mono';font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:18px}
+.story p{font-family:'Fraunces';font-size:1.3rem;line-height:1.6;color:rgba(244,241,234,.9);margin-bottom:16px;position:relative;z-index:2;font-weight:300}
+.story p strong{color:var(--gold);font-weight:600}
+
+/* seo */
+.seo-doc{background:var(--paper);border:1px solid var(--line);border-radius:3px;margin-top:8px;overflow:hidden}
+.seo-doc .sh{background:var(--steel);color:var(--paper);padding:14px 22px;font-family:'JetBrains Mono';font-size:11px;letter-spacing:1px;text-transform:uppercase;display:flex;justify-content:space-between}
+.seo-doc .sbody{padding:28px 30px}
+.seo-doc h4{font-size:1.5rem;font-weight:800;letter-spacing:-.5px;margin-bottom:6px;color:var(--ink)}
+.seo-doc .h2{font-weight:800;font-size:1.1rem;margin:18px 0 6px;color:var(--red-deep)}
+.seo-doc p{font-size:.96rem;color:var(--ink-soft);margin-bottom:10px}
+.kw-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.kw{font-family:'JetBrains Mono';font-size:11px;background:var(--paper-2);border:1px solid var(--line);padding:5px 11px;border-radius:30px;color:var(--steel)}
+.kw.primary{background:var(--red);color:#fff;border-color:var(--red)}
+
+/* ===== PROCESS ===== */
+.proc-steps{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:50px}
+@media(max-width:860px){.proc-steps{grid-template-columns:repeat(2,1fr)}}
+.pstep{background:var(--paper);padding:28px 22px;min-height:170px;position:relative;transition:background .3s,color .3s}
+.pstep:hover{background:var(--red);color:#fff}
+.pstep .pn{font-family:'Archivo Black';font-size:2.2rem;color:var(--line);line-height:1;transition:color .3s}
+.pstep:hover .pn{color:rgba(255,255,255,.4)}
+.pstep h4{font-weight:800;font-size:1.05rem;margin:14px 0 8px;letter-spacing:-.3px}
+.pstep p{font-size:.82rem;color:var(--steel);transition:color .3s}
+.pstep:hover p{color:rgba(255,255,255,.85)}
+
+/* ===== SKILLS + TOOLS ===== */
+.dual{background:var(--paper-2)}
+.dual-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:48px}
+@media(max-width:860px){.dual-grid{grid-template-columns:1fr}}
+.skill-row{margin-bottom:20px}
+.skill-row .sl{display:flex;justify-content:space-between;font-size:.95rem;font-weight:600;margin-bottom:7px}
+.skill-row .sl span:last-child{font-family:'JetBrains Mono';font-size:.82rem;color:var(--red)}
+.bar{height:7px;background:var(--line);border-radius:30px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--red-deep));width:0;border-radius:30px;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+@media(max-width:520px){.tool-grid{grid-template-columns:repeat(2,1fr)}}
+.tool{background:var(--paper);padding:22px 16px;text-align:center;transition:background .3s,color .3s}
+.tool:hover{background:var(--ink);color:var(--paper)}
+.tool .tn{font-weight:800;font-size:.98rem;letter-spacing:-.3px}
+.tool .tc{font-family:'JetBrains Mono';font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--steel);margin-top:6px;transition:color .3s}
+.tool:hover .tc{color:rgba(244,241,234,.6)}
+
+/* ===== FOOTER ===== */
+footer{background:var(--ink);color:var(--paper);padding:90px 0 40px;position:relative;overflow:hidden}
+footer::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 100% at 50% 0%,rgba(225,18,33,.18),transparent 60%)}
+footer .wrap{position:relative;z-index:2}
+footer h2{font-family:'Archivo Black';font-size:clamp(2rem,6vw,4.2rem);text-transform:uppercase;letter-spacing:-1.5px;line-height:.95;margin-bottom:24px}
+footer h2 em{font-family:'Fraunces';font-style:italic;color:var(--red);text-transform:none}
+footer .fcta{display:inline-block;background:var(--red);color:#fff;font-weight:700;padding:16px 34px;font-family:'JetBrains Mono';font-size:13px;letter-spacing:1px;text-transform:uppercase;border-radius:2px;text-decoration:none;margin-top:10px}
+footer .fline{display:flex;justify-content:space-between;align-items:center;margin-top:70px;padding-top:24px;border-top:1px solid var(--line-dk);font-family:'JetBrains Mono';font-size:11px;color:rgba(244,241,234,.5);flex-wrap:wrap;gap:14px}
+.disc{font-family:'JetBrains Mono';font-size:10px;color:rgba(244,241,234,.32);margin-top:18px;max-width:680px;line-height:1.7}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">PORTAFOLIO<span>·</span>COPY</div>
+  <div class="links">
+    <a href="#sobre">Sobre</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#metricas">Resultados</a>
+    <a href="#casos">Casos</a>
+    <a href="#muestras">Muestras</a>
+    <a href="#proceso">Proceso</a>
+    <a href="#skills">Skills</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <div class="hero-grid-lines"></div>
+  <div class="wrap">
+    <span class="kicker">Portafolio de Copywriting · Caso de Estudio</span>
+    <h1>Palabras que<br><em>mueven</em> toneladas.</h1>
+    <p class="sub">Copywriting estratégico, storytelling de marca y contenido orientado a resultados para una industria que no perdona la improvisación: el transporte y montaje de alto tonelaje. Caso real: <strong>Transmat</strong>.</p>
+    <div class="meta-row">
+      <div class="m"><div class="n">2.1<span>M</span></div><div class="l">Alcance generado</div></div>
+      <div class="m"><div class="n">6.9<span>M</span></div><div class="l">Impresiones</div></div>
+      <div class="m"><div class="n">+11.7<span>K</span></div><div class="l">Comunidad nueva</div></div>
+      <div class="m"><div class="n">9<span>×</span></div><div class="l">Pilares de contenido</div></div>
+    </div>
+  </div>
+  <div class="scroll-cue">↓ Desplázate</div>
+</header>
+
+<!-- ===== SOBRE ===== -->
+<section id="sobre" class="about">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">01</span><span class="sec-tag">Sobre el redactor</span></div>
+    <h2 class="sec-title reveal">No escribo bonito.<br>Escribo para <em>convertir</em>.</h2>
+    <div class="about-grid">
+      <div class="reveal">
+        <p>Soy copywriter y estratega de contenidos especializado en marcas industriales y B2B —el terreno donde la mayoría de los textos suenan a ficha técnica y nadie recuerda la marca al día siguiente. Mi trabajo consiste en lo contrario: convertir grúas, toneladas y maniobras en <strong>narrativas que generan confianza, posicionamiento y solicitudes de cotización.</strong></p>
+        <p>El caso Transmat es la mejor síntesis de cómo trabajo. Una empresa de transporte y montaje de alto tonelaje en Chile, con un producto técnico, ciclos de venta largos y una audiencia exigente: gerentes de proyecto, jefes de faena y decisores de minería y energía. El desafío no era "publicar más", sino <strong>construir autoridad de marca y mover prospectos por el embudo</strong> con un lenguaje que respetara la complejidad técnica sin perder potencia comercial.</p>
+        <p>Trabajé los nueve pilares de contenido de la marca —Equipos, Proyectos, Servicios, Industria, Rental, Artículos, Corporativo y Hitos— adaptando el mismo mensaje a LinkedIn, Meta, YouTube, email y web. Una sola voz, múltiples formatos, un objetivo medible.</p>
+      </div>
+      <div class="about-card reveal">
+        <h4>// Perfil rápido</h4>
+        <div class="row"><span>Disciplina</span><span>Copy & Estrategia</span></div>
+        <div class="row"><span>Vertical</span><span>Industrial / B2B</span></div>
+        <div class="row"><span>Formatos</span><span>9 canales</span></div>
+        <div class="row"><span>Idiomas</span><span>ES · EN</span></div>
+        <div class="row"><span>Enfoque</span><span>Data-driven</span></div>
+        <div class="row"><span>Caso ancla</span><span>Transmat</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICIOS ===== -->
+<section id="servicios">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">02</span><span class="sec-tag">Qué ofrezco</span></div>
+    <h2 class="sec-title reveal">Servicios de <em>escritura</em></h2>
+    <p class="lead reveal">Cobertura completa del ecosistema de contenido. Cada pieza diseñada para un punto específico del recorrido del cliente: atraer, convencer, convertir y fidelizar.</p>
+    <div class="svc-grid">
+      <div class="svc reveal"><span class="si">S/01</span><span class="tag">ADS</span><h3>Copywriting publicitario</h3><p>Anuncios que detienen el scroll y empujan a la acción. Hooks, ángulos y CTAs probados para campañas de pauta.</p></div>
+      <div class="svc reveal"><span class="si">S/02</span><span class="tag">SOCIAL</span><h3>Redacción para redes</h3><p>Voz de marca consistente y adaptada a cada plataforma: LinkedIn, Meta, TikTok. Contenido que construye comunidad.</p></div>
+      <div class="svc reveal"><span class="si">S/03</span><span class="tag">BRAND</span><h3>Storytelling de marca</h3><p>El relato que conecta capacidades técnicas con emoción y propósito. La historia que la audiencia recuerda.</p></div>
+      <div class="svc reveal"><span class="si">S/04</span><span class="tag">EMAIL</span><h3>Email marketing</h3><p>Asuntos que se abren, secuencias que nutren y correos que venden. Newsletters y automatizaciones.</p></div>
+      <div class="svc reveal"><span class="si">S/05</span><span class="tag">WEB</span><h3>Landing pages</h3><p>Headlines, beneficios y CTAs estructurados para una sola misión: la conversión. Cada palabra al servicio del objetivo.</p></div>
+      <div class="svc reveal"><span class="si">S/06</span><span class="tag">SEO</span><h3>Blogs y artículos SEO</h3><p>Contenido optimizado que posiciona en buscadores y educa al prospecto. Autoridad temática medible.</p></div>
+      <div class="svc reveal"><span class="si">S/07</span><span class="tag">UX</span><h3>UX Writing</h3><p>Microcopy que guía, reduce fricción y mejora la experiencia. Botones, formularios, estados y mensajes.</p></div>
+      <div class="svc reveal"><span class="si">S/08</span><span class="tag">VIDEO</span><h3>Guiones para video y anuncios</h3><p>Estructura narrativa para reels, shorts y videos corporativos. Voz en off, ritmo y gancho audiovisual.</p></div>
+      <div class="svc reveal"><span class="si">S/09</span><span class="tag">NAMING</span><h3>Naming y slogans</h3><p>Nombres y claims que sintetizan una propuesta de valor en pocas palabras memorables.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== METRICS ===== -->
+<section id="metricas" class="metrics">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">03</span><span class="sec-tag">Resultados reales</span></div>
+    <h2 class="sec-title reveal">El contenido que <em>rinde</em></h2>
+    <p class="lead reveal" style="color:rgba(244,241,234,.78)">Cifras del período Abril–Diciembre 2024 de la operación digital de Transmat. El copywriting no es decorativo: cada pieza fue diseñada para alimentar estos números.</p>
+    <div class="m-grid">
+      <div class="m-cell reveal"><div class="big">2,1<span>M</span></div><div class="lbl">Alcance total</div><div class="delta">↑ 233K promedio/mes</div></div>
+      <div class="m-cell reveal"><div class="big">6,9<span>M</span></div><div class="lbl">Impresiones</div><div class="delta">↑ 774K promedio/mes</div></div>
+      <div class="m-cell reveal"><div class="big">1,6<span>M</span></div><div class="lbl">Interacciones</div><div class="delta">Engagement sostenido</div></div>
+      <div class="m-cell reveal"><div class="big">961<span>K</span></div><div class="lbl">Vistas en YouTube</div><div class="delta">699K usuarios únicos</div></div>
+      <div class="m-cell reveal"><div class="big">18,3<span>%</span></div><div class="lbl">Engagement LinkedIn (pico)</div><div class="delta">Septiembre 2024</div></div>
+      <div class="m-cell reveal"><div class="big">8,5<span>%</span></div><div class="lbl">CTR promedio Google Ads</div><div class="delta">vs ~2% benchmark B2B</div></div>
+      <div class="m-cell reveal"><div class="big">36,9<span>%</span></div><div class="lbl">Apertura de email</div><div class="delta">63K envíos totales</div></div>
+      <div class="m-cell reveal"><div class="big">+11,7<span>K</span></div><div class="lbl">Comunidad nueva</div><div class="delta">LinkedIn + Meta</div></div>
+    </div>
+    <p class="src-note">Fuente: A1 + Transmat — Reporte de Métricas Digitales 2024 (Abril–Diciembre). Resultados de la operación de contenido en su conjunto; el copy es uno de los factores que los impulsa.</p>
+  </div>
+</section>
+
+<!-- ===== CASOS DE ESTUDIO ===== -->
+<section id="casos">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">04</span><span class="sec-tag">Casos de estudio</span></div>
+    <h2 class="sec-title reveal">De la <em>tonelada</em> al titular</h2>
+    <p class="lead reveal">Tres casos reales del trabajo con Transmat, desglosados desde el desafío hasta el aprendizaje. La columna vertebral del portafolio.</p>
+
+    <!-- CASO 1 -->
+    <div class="case reveal">
+      <div class="case-head">
+        <div class="case-badge">01</div>
+        <div>
+          <h3>Reposicionar el Rental de equipos pesados</h3>
+          <span class="pill">Pilar: Equipos / Rental</span>
+          <span class="pill">Formato: Carrusel + Reel + Mailing</span>
+        </div>
+      </div>
+      <div class="case-body">
+        <div class="cb"><h5>Problema / Desafío</h5><p>La línea de Rental (grúas de alto tonelaje, grúas RT, tractocamiones y equipo auxiliar) competía en un mercado donde el cliente decide por ficha técnica y precio. El contenido existente listaba especificaciones, pero no comunicaba <strong>por qué Transmat</strong> frente a otro proveedor con la misma grúa.</p></div>
+        <div class="cb"><h5>Objetivo de negocio</h5><p>Generar solicitudes de cotización de arriendo y posicionar la marca como referente de disponibilidad y respaldo operativo, no solo como dueño de máquinas. KPI: clics a "Reserva tu equipo" y leads entrantes.</p></div>
+        <div class="cb"><h5>Investigación</h5><ul><li>Análisis de los pilares con mejor rendimiento en 2024: "Equipos" lideró el engagement recurrente en LinkedIn y Meta.</li><li>Revisión de fichas reales: GMK7450 (450 t / 60 m), XCA500BR (500 t / 90 m), XCA750SA (750 t / 90 m), flota de tractocamiones (250 t GCW).</li><li>Detección del dolor del cliente: tiempos de respuesta y certeza operativa pesan tanto como la capacidad de la grúa.</li></ul></div>
+        <div class="cb"><h5>Estrategia creativa</h5><p>Convertir cada equipo en un <strong>argumento de venta, no en una ficha</strong>. Estructura fija: capacidad como gancho → configuración técnica como prueba → aplicación real como beneficio → CTA de reserva. Voz: precisión técnica con confianza comercial.</p></div>
+        <div class="cb wide"><h5>Piezas redactadas</h5>
+          <div class="piece"><div class="ph"><span>Carrusel · Rental</span><span>CTA</span></div><div class="copy"><strong>450 toneladas que no piden permiso al terreno.</strong> La Grove GMK7450 combina pluma telescópica de 60 m, sistema Twin-Lock® y diseño Megaform® para entregar más carga con menos peso propio. Montaje de aerogeneradores, izaje minero de alto tonelaje y maniobras portuarias. → Reserva tu equipo en transmat.cl</div></div>
+          <div class="piece"><div class="ph"><span>Reel · Flota de tractocamiones</span><span>Hook</span></div><div class="copy">Hasta <strong>250 toneladas GCW</strong> de capacidad de arrastre. Mercedes-Benz Actros, Volvo FH540, MAN TGS, Mack AN64TX. Líneas modulares, camas bajas y ramplas listas para tu carga sobredimensionada. Una flota. Cero excusas.</div></div>
+        </div>
+        <div class="cb dark"><h5>Resultados</h5>
+          <div class="res-row">
+            <div class="r"><div class="rn">+18,3%</div><div class="rl">Engagement LinkedIn (pico)</div></div>
+            <div class="r"><div class="rn">2,1M</div><div class="rl">Alcance acumulado</div></div>
+            <div class="r"><div class="rn">9</div><div class="rl">Pilares activados</div></div>
+          </div>
+        </div>
+        <div class="cb"><h5>Aprendizajes</h5><p>El número como gancho funciona, pero solo convierte cuando va seguido de una aplicación concreta. La ficha técnica vende cuando se traduce en "qué te resuelve". El CTA de reserva debe aparecer antes del bloque de hashtags, no después.</p></div>
+      </div>
+    </div>
+
+    <!-- CASO 2 -->
+    <div class="case reveal">
+      <div class="case-head">
+        <div class="case-badge">02</div>
+        <div>
+          <h3>"Mujeres en la minería": contenido editorial que posiciona</h3>
+          <span class="pill">Pilar: Artículo / Industria</span>
+          <span class="pill">Formato: Carrusel SEO + LinkedIn + Meta</span>
+        </div>
+      </div>
+      <div class="case-body">
+        <div class="cb"><h5>Problema / Desafío</h5><p>Una marca de transporte pesado necesitaba demostrar que entiende la industria que sirve —no solo sus máquinas. El reto: producir contenido de autoridad temática (minería, equidad, sostenibilidad) que no sonara oportunista ni desconectado del negocio.</p></div>
+        <div class="cb"><h5>Objetivo de negocio</h5><p>Construir reputación de marca y tráfico orgánico hacia transmat.cl posicionando a la empresa como una voz informada del sector minero chileno. KPI: alcance editorial, lecturas del artículo y permanencia en sitio.</p></div>
+        <div class="cb"><h5>Investigación</h5><ul><li>Dato ancla: las mujeres representan ~23,1% de la fuerza laboral en la gran minería chilena (1er semestre 2025).</li><li>Comparación internacional verificada: Canadá 18,6%, Sudáfrica 20%, Australia 21,5%.</li><li>Tensión narrativa real: 48,5% de nuevas contrataciones son mujeres, pero solo 13–14% en formación técnica superior.</li></ul></div>
+        <div class="cb"><h5>Estrategia creativa</h5><p>Formato carrusel "Lo Último" con arquitectura de revelación: dato impactante → comparación → contraste → desafío → cierre esperanzador. Cada slide, un argumento. El SEO y la narrativa, integrados: el dato como titular, el contexto como cuerpo.</p></div>
+        <div class="cb wide"><h5>Piezas redactadas</h5>
+          <div class="piece"><div class="ph"><span>Carrusel · Slide 1 (Hook)</span><span>Titular</span></div><div class="copy"><strong>Mujeres en la minería chilena: una transformación estructural en curso.</strong> En 2025 representan cerca del 23% de la fuerza laboral minera. Una de las cifras más altas a nivel internacional.</div></div>
+          <div class="piece"><div class="ph"><span>Carrusel · Cierre</span><span>Reflexión</span></div><div class="copy">Aunque todavía prevalecen brechas de género, el crecimiento sostenido de mujeres en la industria indica una <strong>transformación en curso del sector</strong>. Conoce más en transmat.cl</div></div>
+        </div>
+        <div class="cb dark"><h5>Resultados</h5>
+          <div class="res-row">
+            <div class="r"><div class="rn">961K</div><div class="rl">Vistas en video/YouTube</div></div>
+            <div class="r"><div class="rn">+15,3K</div><div class="rl">Crecimiento de audiencia</div></div>
+            <div class="r"><div class="rn">36,9%</div><div class="rl">Apertura de mailing</div></div>
+          </div>
+        </div>
+        <div class="cb"><h5>Aprendizajes</h5><p>El contenido editorial con dato verificable supera al promocional en alcance orgánico y guarda. Una marca industrial gana autoridad hablando de su sector, no solo de sus productos. El contraste (logro + desafío pendiente) genera más interacción que la pura celebración.</p></div>
+      </div>
+    </div>
+
+    <!-- CASO 3 -->
+    <div class="case reveal">
+      <div class="case-head">
+        <div class="case-badge">03</div>
+        <div>
+          <h3>Newsletter corporativo: del envío masivo al embudo</h3>
+          <span class="pill">Pilar: Corporativo / Email</span>
+          <span class="pill">Formato: Mailing + Web</span>
+        </div>
+      </div>
+      <div class="case-body">
+        <div class="cb"><h5>Problema / Desafío</h5><p>El email se usaba como boletín informativo plano. Buenas tasas de envío, pero sin estructura de embudo: ningún correo guiaba al lector hacia una acción comercial clara.</p></div>
+        <div class="cb"><h5>Objetivo de negocio</h5><p>Transformar la base de 63K envíos en un canal de nutrición de leads, manteniendo apertura sobre el benchmark y elevando la tasa de clics hacia páginas de servicio.</p></div>
+        <div class="cb"><h5>Investigación</h5><ul><li>Apertura promedio histórica: 36,9% — saludable, con margen para mejorar el clic (5,3%).</li><li>Los proyectos reales (ej. transporte de transformadores de 218 t para PFV Pampas y Cristales) eran el mejor activo narrativo sin explotar.</li><li>Segmentación por pilar de interés: equipos, servicios, proyectos.</li></ul></div>
+        <div class="cb"><h5>Estrategia creativa</h5><p>Reestructurar el mailing en bloques jerárquicos: proyecto destacado como historia de portada → artículo de industria → equipo del mes → servicio. Asuntos con beneficio o curiosidad, no descripción. CTA único y visible por bloque.</p></div>
+        <div class="cb wide"><h5>Piezas redactadas</h5>
+          <div class="piece"><div class="ph"><span>Asunto principal</span><span>Open rate</span></div><div class="copy"><strong>218 toneladas, dos transformadores, un solo ciclo operativo.</strong></div></div>
+          <div class="piece"><div class="ph"><span>Cuerpo · bloque proyecto</span><span>Storytelling</span></div><div class="copy">Junto a Transtruck movimos dos transformadores de 218 toneladas para los parques fotovoltaicos AES Pampas y Cristales. Desde el puerto hasta el posicionamiento final en obra. Esto es lo que significa <strong>hacer la diferencia en cada proyecto.</strong> → Ir a la publicación</div></div>
+        </div>
+        <div class="cb dark"><h5>Resultados</h5>
+          <div class="res-row">
+            <div class="r"><div class="rn">63K</div><div class="rl">Envíos en el período</div></div>
+            <div class="r"><div class="rn">36,9%</div><div class="rl">Apertura promedio</div></div>
+            <div class="r"><div class="rn">5,3%</div><div class="rl">Tasa de clics promedio</div></div>
+          </div>
+        </div>
+        <div class="cb"><h5>Aprendizajes</h5><p>En B2B industrial, el proyecto real es el mejor contenido de email: es prueba social y narrativa al mismo tiempo. Un asunto con cifra concreta supera a uno genérico. Menos bloques y un CTA por sección mejoran el clic más que añadir contenido.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MUESTRAS DE TRABAJO ===== -->
+<section id="muestras" class="samples">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">05</span><span class="sec-tag">Muestras de trabajo</span></div>
+    <h2 class="sec-title reveal">El <em>copy</em>, sin filtros</h2>
+    <p class="lead reveal">Ejemplos por formato y canal, construidos sobre el caso Transmat. Cada pieza muestra estructura, voz y orientación a objetivo.</p>
+
+    <!-- SOCIAL -->
+    <div class="sample-block reveal">
+      <div class="sb-title">Copy para redes sociales</div>
+      <div class="sb-sub">Instagram · LinkedIn · Facebook · TikTok</div>
+      <div class="card-row">
+        <div class="scard">
+          <div class="top"><span>Feed</span><span class="plat">Instagram</span></div>
+          <div class="body">
+            <div class="hl">El desierto no tiene segundas oportunidades. 🏜️</div>
+            <p>Izaje tándem en La Negra, Antofagasta. Dos Grove GMK6300L de 300 t cada una, una tolva, cero margen de error.</p>
+            <p class="small">Planificación, control de cargas y ejecución bajo estándar operacional. Así trabajamos.</p>
+            <span class="hashtags">#Transmat #Izaje #Grúas #Antofagasta</span>
+          </div>
+        </div>
+        <div class="scard">
+          <div class="top"><span>Post corporativo</span><span class="plat">LinkedIn</span></div>
+          <div class="body">
+            <div class="hl">La minería chilena cambió de cara. Y los datos lo confirman.</div>
+            <p>23,1% de la fuerza laboral en la gran minería ya son mujeres. Chile supera a Canadá, Australia y Sudáfrica.</p>
+            <p class="small">En Transmat creemos que una industria más equitativa es, simplemente, una mejor industria. ¿Tu empresa va al ritmo del cambio?</p>
+            <span class="hashtags">#MineríaChilena #Equidad #Industria</span>
+          </div>
+        </div>
+        <div class="scard">
+          <div class="top"><span>Reel</span><span class="plat">Facebook</span></div>
+          <div class="body">
+            <div class="hl">Emergencia a las 3 AM. Nosotros ya estábamos en camino. ⚡</div>
+            <p>Recuperación de equipos siniestrados de alto tonelaje. Minería, puertos, vías férreas, zonas de difícil acceso.</p>
+            <p class="small">Capacidad operativa 24/7. Porque las emergencias no esperan al horario de oficina.</p>
+            <span class="hashtags">#Emergencias #Altotonelaje #Transmat</span>
+          </div>
+        </div>
+        <div class="scard">
+          <div class="top"><span>Guion corto</span><span class="plat">TikTok</span></div>
+          <div class="body">
+            <div class="hl">POV: tienes que mover 750 toneladas y solo tienes una grúa. 👀</div>
+            <p>[0-3s] Plano de la XCA750SA desplegándose. <br>[3-7s] Texto: "90 metros de pluma. Wind Power Jib. Superlifting."<br>[7-12s] "La que mueve lo que otros no pueden." → transmat.cl</p>
+            <span class="hashtags">#Grúas #IngenieríaPesada #SatisfyingMachines</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADS -->
+    <div class="sample-block reveal">
+      <div class="sb-title">Anuncios publicitarios</div>
+      <div class="sb-sub">Meta Ads · Google Ads · LinkedIn Ads</div>
+      <div class="ad-grid">
+        <div class="ad meta">
+          <div class="ahead"><span>Meta Ads</span><span>Tráfico</span></div>
+          <div class="abody">
+            <div class="h">¿Tu proyecto necesita una grúa de 500 toneladas para ayer?</div>
+            <p>Rental de alto tonelaje con respaldo operativo y disponibilidad real. Cotiza en 24 h.</p>
+            <span class="url">transmat.cl/rental</span><br>
+            <span class="btn">Cotizar ahora →</span>
+          </div>
+        </div>
+        <div class="ad google">
+          <div class="ahead"><span>Google Ads</span><span>Search</span></div>
+          <div class="abody">
+            <div class="h">Arriendo de Grúas Alto Tonelaje | Transmat</div>
+            <p>Grúas de 300 a 750 t. Respaldo, planificación y ejecución bajo estándar. Disponibilidad inmediata en el norte de Chile.</p>
+            <span class="url">www.transmat.cl/rental-gruas</span><br>
+            <span class="btn">Solicitar cotización</span>
+          </div>
+        </div>
+        <div class="ad linkedin">
+          <div class="ahead"><span>LinkedIn Ads</span><span>Leads</span></div>
+          <div class="abody">
+            <div class="h">Mover lo imposible no es suerte. Es ingeniería.</div>
+            <p>Transporte y montaje de cargas sobredimensionadas para minería y energía. Un solo proveedor, un solo ciclo operativo.</p>
+            <span class="url">Transmat · Expertos en cada movimiento</span><br>
+            <span class="btn">Descargar dossier →</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LANDING -->
+    <div class="sample-block reveal">
+      <div class="sb-title">Landing page</div>
+      <div class="sb-sub">Headline · Subheadline · Beneficios · CTA</div>
+      <div class="landing-mock">
+        <div class="lm-hero">
+          <span class="lk">// Rental de equipos de alto tonelaje</span>
+          <h4>La grúa correcta.<br>En la <em>faena</em> correcta.<br>En el momento correcto.</h4>
+          <p class="lsub">Arrienda grúas de 300 a 750 toneladas con respaldo de ingeniería, planificación de izaje y disponibilidad real para tu proyecto minero o energético.</p>
+          <span class="lbtn">Cotiza tu equipo →</span>
+        </div>
+        <div class="lm-ben">
+          <div class="b"><span class="bi">01 /</span><h6>Capacidad sin techo</h6><p>Desde grúas RT hasta la XCA750SA de 750 t con 90 m de pluma. La configuración exacta que tu izaje exige.</p></div>
+          <div class="b"><span class="bi">02 /</span><h6>Respaldo operativo</h6><p>No solo te entregamos la máquina: planificación técnica, control de cargas y ejecución bajo estándar de industria.</p></div>
+          <div class="b"><span class="bi">03 /</span><h6>Un solo ciclo</h6><p>Transporte, carga, descarga y logística integrados. Menos proveedores, menos riesgo, menos tiempo muerto.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EMAIL -->
+    <div class="sample-block reveal">
+      <div class="sb-title">Email marketing</div>
+      <div class="sb-sub">Asuntos · Bienvenida · Venta · Fidelización</div>
+      <div class="email-seq">
+        <div class="eblk">
+          <div class="ehead"><span>Banco de asuntos</span><span>A/B testing</span></div>
+          <p>· 218 toneladas, dos transformadores, un solo ciclo operativo.</p>
+          <p>· La grúa que mueve lo que otros rechazan (450 t)</p>
+          <p>· ¿Cuánto te cuesta una faena detenida por falta de equipo?</p>
+          <p>· [Nombre], tu próximo izaje empieza con este correo</p>
+        </div>
+        <div class="eblk">
+          <div class="ehead"><span>Secuencia de bienvenida · Email 1</span><span>Onboarding</span></div>
+          <div class="subj">Bienvenido a Transmat. Esto es lo que significa "expertos en cada movimiento".</div>
+          <p>Acabas de sumarte a la red de quienes mueven la industria pesada de Chile. En los próximos días vas a conocer cómo resolvemos lo que parece imposible: izajes de alto tonelaje, transporte sobredimensionado y respuesta 24/7.</p>
+          <p>Para empezar, mira el proyecto del que más nos enorgullecemos este mes. → Ver caso</p>
+        </div>
+        <div class="eblk">
+          <div class="ehead"><span>Correo de venta</span><span>Conversión</span></div>
+          <div class="subj">Tu cronograma no puede esperar a que se libere una grúa.</div>
+          <p>Cada día de faena detenida tiene un costo. Por eso garantizamos disponibilidad real de equipos de 300 a 750 t, con planificación de izaje incluida.</p>
+          <p>Reserva ahora y asegura tu máquina antes de que la tome otro proyecto. → Cotizar en 24 h</p>
+        </div>
+        <div class="eblk">
+          <div class="ehead"><span>Campaña de fidelización</span><span>Retención</span></div>
+          <div class="subj">Gracias por confiarnos lo más pesado. Esto preparamos para ti.</div>
+          <p>Tu última operación con nosotros movió toneladas. La próxima puede moverlas mejor: acabamos de incorporar la grúa híbrida XCT100G5-HEV, diseñada para operaciones sostenibles y de alto rendimiento.</p>
+          <p>Como cliente, tienes prioridad de reserva. → Conoce la flota 2026</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STORYTELLING -->
+    <div class="sample-block reveal">
+      <div class="sb-title">Storytelling de marca</div>
+      <div class="sb-sub">Historia de marca · Lanzamiento · Campaña emocional</div>
+      <div class="story">
+        <h5>// Manifiesto de marca — Guion video corporativo</h5>
+        <p>Cada carga, cada izaje, cada traslado es un paso hacia el futuro.</p>
+        <p>En el norte de Chile, donde el desierto no perdona errores, alineamos cada operación con la transición energética y la carbono neutralidad. Por eso sumamos la grúa híbrida <strong>XCT100G5-HEV</strong> y plataformas 100% eléctricas: porque mover el futuro también significa <strong>cuidarlo</strong>.</p>
+        <p>Cada proyecto nos conecta, genera oportunidades y refuerza nuestra presencia en la industria. Avanzamos con tecnología, experiencia y compromiso.</p>
+        <p>Juntos, <strong>elevamos el futuro de la industria.</strong> Transmat: innovación en cada movimiento.</p>
+      </div>
+    </div>
+
+    <!-- SEO -->
+    <div class="sample-block reveal">
+      <div class="sb-title">SEO Content</div>
+      <div class="sb-sub">Artículo optimizado · Estructura · Keywords · CTA</div>
+      <div class="seo-doc">
+        <div class="sh"><span>Artículo blog · transmat.cl</span><span>SEO on-page</span></div>
+        <div class="sbody">
+          <h4>Grúas de alto tonelaje: cómo elegir el equipo correcto para tu proyecto minero</h4>
+          <p style="font-style:italic;color:var(--steel)">Meta descripción: Guía para seleccionar grúas de 300 a 750 toneladas según tipo de izaje, terreno y proyecto. Capacidades, configuraciones y casos reales en minería chilena.</p>
+          <div class="kw-row">
+            <span class="kw primary">grúas de alto tonelaje</span>
+            <span class="kw">arriendo de grúas Chile</span>
+            <span class="kw">izaje minero</span>
+            <span class="kw">grúa 750 toneladas</span>
+            <span class="kw">transporte de cargas sobredimensionadas</span>
+            <span class="kw">grúa todo terreno</span>
+          </div>
+          <div class="h2">H2 · ¿Qué define la capacidad real de una grúa?</div>
+          <p>No es solo el tonelaje máximo. El radio de operación, la longitud de pluma y la configuración (luffing jib, superlifting, wind power jib) determinan qué puede izar realmente en faena. Una grúa de 500 t como la XCA500BR ofrece 90 m de pluma, pero su rendimiento depende de cómo se configure para cada maniobra.</p>
+          <div class="h2">H2 · Capacidad según tipo de proyecto</div>
+          <p>Para montaje de aerogeneradores, prioriza alcance vertical y wind power jib. Para componentes mineros de alto tonelaje, la capacidad bruta y el contrapeso mandan. Para infraestructura vial, la movilidad y la rápida puesta en terreno marcan la diferencia.</p>
+          <div class="h2">H2 · El factor que casi nadie evalúa: el respaldo operativo</div>
+          <p>Una grúa sin planificación de izaje ni control de cargas es un riesgo, no una solución. El proveedor correcto entrega ingeniería, no solo fierro.</p>
+          <p style="margin-top:16px"><strong>CTA:</strong> ¿Necesitas asesoría para elegir el equipo de tu próximo izaje? Cotiza con un especialista de Transmat en transmat.cl → <strong>Solicitar asesoría técnica</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROCESO ===== -->
+<section id="proceso">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">06</span><span class="sec-tag">Proceso de trabajo</span></div>
+    <h2 class="sec-title reveal">Método, no <em>musa</em></h2>
+    <p class="lead reveal">El buen copy no nace de la inspiración. Nace de un proceso replicable que conecta datos, audiencia y objetivo de negocio.</p>
+    <div class="proc-steps">
+      <div class="pstep reveal"><div class="pn">01</div><h4>Investigación</h4><p>Producto, mercado, competencia y datos históricos. En Transmat: fichas técnicas, reportes de métricas y pilares de contenido.</p></div>
+      <div class="pstep reveal"><div class="pn">02</div><h4>Análisis de audiencia</h4><p>¿Quién decide? Gerentes de proyecto, jefes de faena, decisores B2B. Sus dolores, su lenguaje, su recorrido de compra.</p></div>
+      <div class="pstep reveal"><div class="pn">03</div><h4>Estrategia</h4><p>Mensaje central, tono de voz, mapa de formatos y objetivo por pieza. Una sola voz adaptada a 9 canales.</p></div>
+      <div class="pstep reveal"><div class="pn">04</div><h4>Redacción</h4><p>Producción del copy: hooks, cuerpos, CTAs y variantes para A/B. Cada palabra al servicio de la conversión.</p></div>
+      <div class="pstep reveal"><div class="pn">05</div><h4>Optimización</h4><p>SEO on-page, ajuste por canal, pruebas de asunto y titular. Pulir hasta que cada elemento gane su lugar.</p></div>
+      <div class="pstep reveal"><div class="pn">06</div><h4>Medición</h4><p>Alcance, engagement, CTR, apertura, conversión. Los datos retroalimentan la siguiente parrilla.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SKILLS + TOOLS ===== -->
+<section id="skills" class="dual">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">07</span><span class="sec-tag">Habilidades & Herramientas</span></div>
+    <h2 class="sec-title reveal">Lo que pongo sobre la <em>mesa</em></h2>
+    <div class="dual-grid">
+      <div class="reveal">
+        <div class="skill-row"><div class="sl"><span>Copywriting</span><span>95%</span></div><div class="bar"><i data-w="95%"></i></div></div>
+        <div class="skill-row"><div class="sl"><span>Content Marketing</span><span>92%</span></div><div class="bar"><i data-w="92%"></i></div></div>
+        <div class="skill-row"><div class="sl"><span>Storytelling</span><span>90%</span></div><div class="bar"><i data-w="90%"></i></div></div>
+        <div class="skill-row"><div class="sl"><span>SEO</span><span>85%</span></div><div class="bar"><i data-w="85%"></i></div></div>
+        <div class="skill-row"><div class="sl"><span>Branding</span><span>88%</span></div><div class="bar"><i data-w="88%"></i></div></div>
+        <div class="skill-row"><div class="sl"><span>Email Marketing</span><span>87%</span></div><div class="bar"><i data-w="87%"></i></div></div>
+        <div class="skill-row"><div class="sl"><span>UX Writing</span><span>82%</span></div><div class="bar"><i data-w="82%"></i></div></div>
+        <div class="skill-row"><div class="sl"><span>IA aplicada al marketing</span><span>90%</span></div><div class="bar"><i data-w="90%"></i></div></div>
+        <div class="skill-row"><div class="sl"><span>Investigación de mercado</span><span>84%</span></div><div class="bar"><i data-w="84%"></i></div></div>
+      </div>
+      <div class="reveal">
+        <p style="font-family:'JetBrains Mono';font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--steel);margin-bottom:20px">// Stack de herramientas</p>
+        <div class="tool-grid">
+          <div class="tool"><div class="tn">ChatGPT</div><div class="tc">IA · Ideación</div></div>
+          <div class="tool"><div class="tn">Notion</div><div class="tc">Gestión</div></div>
+          <div class="tool"><div class="tn">Google Docs</div><div class="tc">Redacción</div></div>
+          <div class="tool"><div class="tn">Semrush</div><div class="tc">SEO</div></div>
+          <div class="tool"><div class="tn">Ahrefs</div><div class="tc">Keywords</div></div>
+          <div class="tool"><div class="tn">Canva</div><div class="tc">Diseño</div></div>
+          <div class="tool"><div class="tn">Figma</div><div class="tc">Maquetado</div></div>
+          <div class="tool"><div class="tn">Meta Business</div><div class="tc">Ads</div></div>
+          <div class="tool"><div class="tn">GA4</div><div class="tc">Analítica</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer id="contacto">
+  <div class="wrap">
+    <span class="hero-kicker mono" style="color:var(--red);font-size:12px;letter-spacing:3px;text-transform:uppercase">// Hablemos de tu próximo proyecto</span>
+    <h2>¿Tu marca tiene<br>algo que <em>mover</em>?</h2>
+    <p style="max-width:560px;color:rgba(244,241,234,.78);font-size:1.15rem">Si necesitas contenido que posicione, persuada y convierta —no solo que llene una parrilla— conversemos.</p>
+    <a href="#" class="fcta">Iniciar conversación →</a>
+    <div class="fline">
+      <span>© 2026 · Portafolio de Copywriting</span>
+      <span>Caso de estudio: Transmat · Behance</span>
+      <span>Copy · Estrategia · Resultados</span>
+    </div>
+    <p class="disc">Caso elaborado con fines de portafolio. Las cifras de desempeño provienen del Reporte de Métricas Digitales 2024 de Transmat (período abril–diciembre) y corresponden a resultados del esfuerzo de contenido en su conjunto; el copywriting es uno de los factores que contribuye a ellos. Las piezas de muestra son ejemplos de redacción basados en los lineamientos y contenidos reales de la marca.</p>
+  </div>
+</footer>
+
+<script>
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const bio=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.bar i').forEach(b=>{b.style.width=b.dataset.w})}})},{threshold:.3});
+document.querySelectorAll('.dual-grid').forEach(el=>bio.observe(el));
+</script>
+</body>
+</html>
